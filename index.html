@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f3e">
+  <title>Encanto Potiguar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123f3e'/%3E%3Cpath d='M32 54V27m0 1C21 27 16 22 14 15c8 0 15 3 18 10m0 2c11-1 16-6 18-13-8 0-15 3-18 10m0-1c-2-9 1-16 7-21 4 7 4 14-3 22' fill='none' stroke='%23f2d9a0' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      --sand: #f4ead7;
+      --sea: #9cd9d2;
+      --deep-sea: #123f3e;
+      --coral: #e48c75;
+      --site-gradient: linear-gradient(145deg, #f7f2e8 0%, #dcece6 48%, #eee0ce 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--site-gradient);
+    }
+
+    .menu-preview {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: transparent;
+    }
+
+    .hero-image {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .menu-preview::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 35, 35, 0.34) 0%, rgba(11, 35, 35, 0.08) 48%, rgba(11, 35, 35, 0.22) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: min(100% - 64px, 1440px);
+      min-height: calc(100vh - 92px);
+      min-height: calc(100svh - 92px);
+      margin-inline: auto;
+      padding-top: clamp(72px, 12vh, 140px);
+    }
+
+    .hero-title {
+      max-width: 720px;
+      margin: 0;
+      color: #fffaf0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 6.2vw, 76px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      text-shadow: 0 2px 26px rgba(5, 23, 21, 0.58);
+      text-wrap: balance;
+    }
+
+    .hero-title .highlight-sand {
+      color: #f2d9a0;
+    }
+
+    .hero-title .highlight-sea {
+      color: #a8e0d4;
+    }
+
+    .hero-subtitle {
+      margin: 18px 0 0;
+      color: #f2d9a0;
+      font-size: clamp(17px, 2.1vw, 24px);
+      font-weight: 600;
+      letter-spacing: 0.035em;
+      text-shadow: 0 2px 18px rgba(5, 23, 21, 0.62);
+    }
+
+    .reservation-form {
+      display: grid;
+      width: min(100%, 560px);
+      grid-template-columns: minmax(115px, 1fr) minmax(115px, 1fr) minmax(80px, 0.72fr) auto;
+      align-items: end;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      background: rgba(36, 39, 36, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .reservation-field {
+      min-width: 0;
+    }
+
+    .reservation-field label {
+      display: block;
+      margin-bottom: 4px;
+      color: #f7f4ec;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+    }
+
+    .reservation-field input {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 8px;
+      border: 1px solid rgba(36, 39, 36, 0.16);
+      border-radius: 5px;
+      background: rgba(255, 250, 240, 0.94);
+      color: #292b28;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .reservation-field input:focus-visible,
+    .reservation-submit:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 2px;
+    }
+
+    .reservation-submit {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 5px;
+      background: #77766d;
+      color: #fffaf0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 180ms ease;
+    }
+
+    .reservation-submit:hover {
+      background: #89877d;
+    }
+
+    .intro-section {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(72px, 8vw, 112px) clamp(20px, 5vw, 64px);
+      border-top: 1px solid rgba(18, 63, 62, 0.12);
+      background-color: #dcece6;
+      background-image:
+        linear-gradient(135deg, rgba(247, 242, 232, 0.72), rgba(220, 236, 230, 0.66)),
+        url("encanto-potiguar-apresentacao.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: var(--deep-sea);
+    }
+
+    .intro-wave {
+      position: absolute;
+      z-index: 0;
+      top: -32px;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      pointer-events: none;
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 960px);
+      margin-inline: auto;
+      padding: clamp(30px, 5vw, 64px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 26px;
+      background: rgba(255, 253, 248, 0.68);
+      box-shadow: 0 18px 48px rgba(18, 63, 62, 0.11);
+    }
+
+    .intro-title {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      color: #163e3d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .intro-copy {
+      width: min(100%, 720px);
+      margin-inline: auto;
+      color: #35534e;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.85;
+    }
+
+    .intro-copy p {
+      margin: 0;
+    }
+
+    .intro-copy p + p {
+      margin-top: 20px;
+    }
+
+    .intro-callout {
+      max-width: 680px;
+      padding: 15px clamp(18px, 4vw, 32px);
+      border: 1px solid rgba(62, 116, 105, 0.18);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(220, 236, 230, 0.82), rgba(250, 247, 238, 0.76));
+      color: #2c625b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(19px, 2vw, 23px);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .intro-copy p.intro-callout {
+      margin: 30px auto 0;
+    }
+
+    .whatsapp-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      margin: 28px auto 0;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: #287b68;
+      box-shadow: 0 10px 24px rgba(18, 63, 62, 0.16);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 180ms ease, transform 180ms ease;
+      width: fit-content;
+    }
+
+    .whatsapp-cta:hover {
+      background: #1f6256;
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-cta:focus-visible {
+      outline: 2px solid var(--deep-sea);
+      outline-offset: 4px;
+    }
+
+    .whatsapp-cta svg {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 auto;
+    }
+
+    .accommodations-section {
+      padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 64px);
+      background: var(--site-gradient);
+    }
+
+    .accommodations-title {
+      margin: 0 0 30px;
+      color: #163e3d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 3.5vw, 42px);
+      font-weight: 400;
+      text-align: center;
+    }
+
+    .accommodation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      width: min(100%, 960px);
+      margin-inline: auto;
+    }
+
+    .accommodation-card {
+      overflow: hidden;
+      border: 1px solid rgba(18, 63, 62, 0.12);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.88);
+      box-shadow: 0 16px 40px rgba(18, 63, 62, 0.1);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .accommodation-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(18, 63, 62, 0.14);
+    }
+
+    .accommodation-image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background-color: #eee8dd;
+    }
+
+    .accommodation-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .accommodation-details {
+      padding: 20px 22px 24px;
+      text-align: center;
+    }
+
+    .accommodation-name {
+      margin: 0;
+      color: #163e3d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .accommodation-link {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #287b68;
+      box-shadow: 0 6px 16px rgba(18, 63, 62, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .accommodation-link:hover {
+      background: #1f6256;
+      transform: translateY(-2px);
+    }
+
+    .accommodation-link:focus-visible {
+      outline: 2px solid var(--deep-sea);
+      outline-offset: 4px;
+    }
+
+    .experiences-section {
+      padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 64px);
+      background: var(--site-gradient);
+    }
+
+    .experiences-list {
+      display: grid;
+      width: min(100%, 1200px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .experience-item {
+      display: flex;
+      min-height: 120px;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      border: 1px solid rgba(18, 63, 62, 0.12);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.72);
+      color: #163e3d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 1.32vw, 19px);
+      line-height: 1.35;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .experience-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(18, 63, 62, 0.1);
+    }
+
+    .gallery-section {
+      padding: clamp(56px, 8vw, 104px) clamp(16px, 3vw, 40px);
+      background: var(--site-gradient);
+    }
+
+    .gallery-grid {
+      display: grid;
+      width: min(100%, 1400px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-inline: auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(18, 63, 62, 0.12);
+    }
+
+    .gallery-image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 360ms ease;
+    }
+
+    .gallery-invite {
+      margin-top: clamp(40px, 6vw, 64px);
+      text-align: center;
+    }
+
+    .gallery-invite-title {
+      margin: 0;
+      color: #163e3d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 400;
+    }
+
+    .gallery-item:hover .gallery-image {
+      transform: scale(1.04);
+    }
+
+    .site-footer {
+      padding: 48px clamp(20px, 5vw, 64px) 24px;
+      background: #315d68;
+      color: #f7f4ed;
+    }
+
+    .footer-inner {
+      width: min(100%, 1200px);
+      margin-inline: auto;
+    }
+
+    .footer-brand-name {
+      color: #f7f4ed;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 34px);
+      text-decoration: none;
+    }
+
+    .footer-tagline {
+      margin: 8px 0 30px;
+      color: rgba(247, 244, 237, 0.82);
+      font-size: 15px;
+    }
+
+    .footer-contacts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .footer-contact {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 10px;
+      color: #f7f4ed;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+
+    .footer-contact:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-contact svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+
+    .footer-divider {
+      height: 1px;
+      margin: 32px 0 18px;
+      border: 0;
+      background: rgba(247, 244, 237, 0.24);
+    }
+
+    .footer-copyright {
+      margin: 0;
+      color: rgba(247, 244, 237, 0.76);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-contacts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .experiences-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .intro-section {
+        padding: 52px 16px;
+      }
+
+      .intro-wave {
+        top: -22px;
+        height: 44px;
+      }
+
+      .intro-content {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+
+      .intro-title {
+        margin-bottom: 20px;
+        font-size: clamp(28px, 8vw, 36px);
+      }
+
+      .intro-copy {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .intro-copy p + p {
+        margin-top: 16px;
+      }
+
+      .intro-copy p.intro-callout {
+        margin-top: 24px;
+        padding: 13px 16px;
+      }
+
+      .whatsapp-cta {
+        width: 100%;
+        max-width: 360px;
+        justify-content: center;
+        padding: 13px 16px;
+        font-size: 13px;
+      }
+
+      .accommodations-section {
+        padding: 48px 16px;
+      }
+
+      .accommodation-grid {
+        max-width: 420px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .accommodations-title {
+        margin-bottom: 24px;
+      }
+
+      .accommodation-card {
+        border-radius: 16px;
+      }
+
+      .accommodation-details {
+        padding: 18px;
+      }
+
+      .accommodation-name {
+        font-size: 24px;
+      }
+
+      .experiences-section {
+        padding: 48px 16px;
+      }
+
+      .experiences-list {
+        max-width: 420px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .experience-item {
+        min-height: 84px;
+      }
+
+      .gallery-section {
+        padding: 48px 16px;
+      }
+
+      .gallery-item {
+        border-radius: 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 16px;
+      }
+
+      .site-footer {
+        padding: 40px 20px 20px;
+      }
+
+      .footer-tagline {
+        margin-bottom: 24px;
+      }
+
+      .footer-contacts {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .footer-divider {
+        margin-top: 26px;
+      }
+    }
+
+    .site-header {
+      width: 100%;
+      border-bottom: 0;
+      background: transparent;
+    }
+
+    .brand-name,
+    .primary-nav a {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
+      display: flex;
+      width: min(100% - 64px, 1440px);
+      min-height: 92px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      margin-inline: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 12px;
+      color: var(--sand);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      color: #f2d9a0;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 2vw, 23px);
+      letter-spacing: 0.045em;
+      white-space: nowrap;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(16px, 2.25vw, 36px);
+    }
+
+    .primary-nav a {
+      position: relative;
+      padding-block: 10px;
+      color: var(--sand);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 180ms ease;
+    }
+
+    .primary-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 3px;
+      left: 0;
+      height: 1px;
+      background: var(--sea);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a:focus-visible {
+      color: var(--sea);
+    }
+
+    .primary-nav a:hover::after,
+    .primary-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(244, 234, 215, 0.5);
+      border-radius: 50%;
+      background: rgba(18, 63, 62, 0.6);
+      color: var(--sand);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .menu-toggle:focus-visible,
+    .brand:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 901px) {
+      .hero-image {
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center 50%;
+        transform: none;
+      }
+
+      .menu-preview::before {
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(18, 63, 62, 0.2) 0%, rgba(18, 63, 62, 0.08) 48%, rgba(18, 63, 62, 0) 100%);
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-title {
+        max-width: min(720px, 40vw);
+      }
+
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        width: min(100% - 40px, 1440px);
+        min-height: 80px;
+        gap: 20px;
+      }
+
+      .hero-content {
+        width: min(100% - 40px, 1440px);
+        min-height: calc(100vh - 80px);
+        min-height: calc(100svh - 80px);
+        padding-top: clamp(48px, 8vh, 86px);
+      }
+
+      .hero-title {
+        max-width: 620px;
+        font-size: clamp(40px, 6vw, 56px);
+      }
+
+      .reservation-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 560px;
+      }
+
+      .reservation-submit {
+        grid-column: 1 / -1;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .primary-nav {
+        position: absolute;
+        z-index: 2;
+        top: 80px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px;
+        border: 1px solid rgba(244, 234, 215, 0.24);
+        border-radius: 12px;
+        background: rgba(18, 63, 62, 0.78);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+      }
+
+      .primary-nav.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .primary-nav a {
+        padding: 14px 2px;
+        border-bottom: 1px solid rgba(244, 234, 215, 0.13);
+        font-size: 12px;
+      }
+
+      .primary-nav a:last-child {
+        border-bottom: 0;
+      }
+
+      .primary-nav a::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        width: calc(100% - 32px);
+      }
+
+      .hero-content {
+        width: calc(100% - 32px);
+        padding-top: clamp(56px, 8vh, 80px);
+      }
+
+      .hero-title {
+        max-width: 340px;
+        font-size: clamp(38px, 10vw, 44px);
+      }
+
+      .reservation-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .reservation-submit {
+        grid-column: 1 / -1;
+      }
+
+      .brand {
+        gap: 9px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .primary-nav {
+        right: 16px;
+        left: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="inicio">
+    <section class="menu-preview" aria-labelledby="hero-title">
+    <img class="hero-image" src="encanto-potiguar-hero.png" alt="Pousada à beira-mar com coqueiros e quiosque" fetchpriority="high">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Encanto Potiguar — início">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 43V20" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            <path d="M24 22C14.7 22 10.7 17.8 9 12c6.8 0 12.3 2.6 15 8m0 2c9.3-.5 13.3-4.7 15-10.5-6.8 0-12.3 2.6-15 8.5m0-1.5c-1.7-7.5.8-13.3 6-17 3.3 5.8 3.3 11.7-2.5 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+            <path d="M16 43h16" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+          </svg>
+          <span class="brand-name">Encanto Potiguar</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+          </svg>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+          <a href="#apresentacao">Início</a>
+          <a href="#acomodacoes">Acomodações</a>
+          <a href="#experiencias">Experiências</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+    <section class="hero-content" aria-labelledby="hero-title">
+      <h1 class="hero-title" id="hero-title">
+        Seu <span class="highlight-sand">refúgio</span> na areia onde o tempo
+        <span class="highlight-sea">desacelera</span>
+      </h1>
+      <p class="hero-subtitle">Momentos que ficam na memória</p>
+      <form class="reservation-form" id="reservation-form">
+        <div class="reservation-field">
+          <label for="checkin">Check-in</label>
+          <input id="checkin" name="checkin" type="date" required>
+        </div>
+        <div class="reservation-field">
+          <label for="checkout">Check-out</label>
+          <input id="checkout" name="checkout" type="date" required>
+        </div>
+        <div class="reservation-field">
+          <label for="guests">Hóspedes</label>
+          <input id="guests" name="guests" type="number" min="1" step="1" value="2" required>
+        </div>
+        <button class="reservation-submit" type="submit">Consultar disponibilidade</button>
+      </form>
+    </section>
+    </section>
+
+    <section class="intro-section" id="apresentacao" aria-labelledby="intro-title">
+      <svg class="intro-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 38 C150 18 270 18 410 34 C560 52 690 54 830 37 C980 18 1120 13 1260 29 C1340 37 1390 40 1440 32 V64 H0Z" fill="#f7f2e8" fill-opacity="0.48"/>
+      </svg>
+      <div class="intro-content">
+        <h2 class="intro-title" id="intro-title">Seu refúgio de tranquilidade à beira-mar.</h2>
+        <div class="intro-copy">
+          <p>Imagine acordar ao som das ondas, sentir a brisa do mar e deixar a pressa da rotina para trás. Na Encanto Potiguar, cada momento convida você a desacelerar, relaxar e aproveitar a beleza de estar perto da natureza.</p>
+          <p>A poucos passos do mar e pertinho de Pipa, esperamos por você para viver dias de descanso, aconchego e boas lembranças.</p>
+          <p class="intro-callout">Permita-se essa pausa. O seu refúgio espera por você!</p>
+        </div>
+        <a class="whatsapp-cta" href="https://wa.me/?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20saber%20mais%20sobre%20a%20pousada%21" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.7a8 8 0 0 1-11.9 6.9L4 20l1.4-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            <path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.4-1.9-1.4-1.2-2.3-2.7-2.5-3.8-.2-.8.1-1.4.5-1.9.2-.2.4-.3.5-.3Z" fill="currentColor"/>
+          </svg>
+          <span>Entre em contato com a gente!</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="accommodations-section" id="acomodacoes" aria-labelledby="accommodations-title">
+      <h2 class="accommodations-title" id="accommodations-title">Acomodações</h2>
+      <div class="accommodation-grid">
+        <article class="accommodation-card">
+          <div class="accommodation-image-frame">
+            <img class="accommodation-image" src="suite-standard.png" width="1152" height="768" alt="Suíte Standard com cama de casal e vista para o mar pela varanda" loading="lazy" decoding="async">
+          </div>
+          <div class="accommodation-details">
+            <h3 class="accommodation-name">Suíte Standard</h3>
+            <a class="accommodation-link" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20sobre%20a%20disponibilidade%20dessa%20su%C3%ADte." target="_blank" rel="noopener noreferrer">Conhecer suíte</a>
+          </div>
+        </article>
+        <article class="accommodation-card">
+          <div class="accommodation-image-frame">
+            <img class="accommodation-image" src="suite-especial.png" width="1152" height="768" alt="Suíte Especial com cama de casal e varanda com vista para o mar" loading="lazy" decoding="async">
+          </div>
+          <div class="accommodation-details">
+            <h3 class="accommodation-name">Suíte Especial</h3>
+            <a class="accommodation-link" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20sobre%20a%20disponibilidade%20dessa%20su%C3%ADte." target="_blank" rel="noopener noreferrer">Conhecer suíte</a>
+          </div>
+        </article>
+        <article class="accommodation-card">
+          <div class="accommodation-image-frame">
+            <img class="accommodation-image" src="suite-premium.png" width="1153" height="768" alt="Suíte Premium com cama de casal e sala de estar integrada" loading="lazy" decoding="async">
+          </div>
+          <div class="accommodation-details">
+            <h3 class="accommodation-name">Suíte Premium</h3>
+            <a class="accommodation-link" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20sobre%20a%20disponibilidade%20dessa%20su%C3%ADte." target="_blank" rel="noopener noreferrer">Conhecer suíte</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experiences-section" id="experiencias" aria-labelledby="experiences-title">
+      <h2 class="accommodations-title" id="experiences-title">Experiências</h2>
+      <ul class="experiences-list">
+        <li class="experience-item">Momentos à Beira-Mar</li>
+        <li class="experience-item">Encantos do Pôr do Sol</li>
+        <li class="experience-item">Aventuras em Pipa</li>
+        <li class="experience-item">Relaxamento e Bem-Estar</li>
+      </ul>
+    </section>
+
+    <section class="gallery-section" id="galeria" aria-labelledby="gallery-title">
+      <h2 class="accommodations-title" id="gallery-title">Galeria</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia.png" width="768" height="1365" alt="Vista da praia de Pipa com ondas, areia e falésias ao entardecer" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia-2.jpeg" width="1024" height="768" alt="Barcos à vela na praia de Pipa sob o céu azul" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="WhatsApp Image 2026-12-24 at 17.06.16.jpeg" width="1152" height="768" alt="Falésias e faixa de areia na praia de Pipa ao entardecer" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia-4.jpeg" width="1366" height="768" alt="Piscina à beira-mar cercada por coqueiros e espreguiçadeiras" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia-6.jpeg" alt="Espreguiçadeira em deck de madeira com vista para o mar" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia-5.jpeg" alt="Suíte preparada com pétalas de rosas para uma ocasião especial" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="suite-standard.png" alt="Suíte Standard com cama de casal e vista para o mar pela varanda" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item">
+          <img class="gallery-image" src="galeria-praia-7.jpeg" alt="Café da manhã servido à beira-mar" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="gallery-invite">
+        <h3 class="gallery-invite-title">Venha nos conhecer</h3>
+        <a class="whatsapp-cta" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20pousada" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.7a8 8 0 0 1-11.9 6.9L4 20l1.4-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            <path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.4-1.9-1.4-1.2-2.3-2.7-2.5-3.8-.2-.8.1-1.4.5-1.9.2-.2.4-.3.5-.3Z" fill="currentColor"/>
+          </svg>
+          <span>Reserve sua experiência pelo WhatsApp</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="footer-inner">
+      <a class="footer-brand-name" href="#inicio">Encanto Potiguar</a>
+      <p class="footer-tagline">Sua experiência à beira-mar em Pipa</p>
+      <nav class="footer-contacts" aria-label="Informações de contato">
+        <a class="footer-contact" href="https://www.google.com/maps/search/?api=1&amp;query=Pipa%2C%20Tibau%20do%20Sul%2C%20RN" target="_blank" rel="noopener noreferrer" aria-label="Localização: Pipa, Tibau do Sul, Rio Grande do Norte">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+            <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/>
+          </svg>
+          <span>Pipa, Tibau do Sul — RN</span>
+        </a>
+        <a class="footer-contact" href="tel:" aria-label="Telefone da pousada — editar o link para adicionar o número">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7.2 3.5h3l1.4 4-2 1.7a15 15 0 0 0 5.2 5.2l1.7-2 4 1.4v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5.2 5.5c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+          </svg>
+          <span>Telefone a informar</span>
+        </a>
+        <a class="footer-contact" href="https://wa.me/?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20pousada" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11.7a8 8 0 0 1-11.9 6.9L4 20l1.4-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            <path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.4-1.9-1.4-1.2-2.3-2.7-2.5-3.8-.2-.8.1-1.4.5-1.9.2-.2.4-.3.5-.3Z" fill="currentColor"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="footer-contact" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da pousada — editar o link para adicionar o perfil">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="17.6" cy="6.8" r="1" fill="currentColor"/>
+          </svg>
+          <span>Instagram — perfil a informar</span>
+        </a>
+      </nav>
+      <hr class="footer-divider">
+      <p class="footer-copyright">© 2026 Encanto Potiguar. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const primaryNav = document.querySelector("#primary-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      menuToggle.setAttribute("aria-label", isExpanded ? "Abrir menu" : "Fechar menu");
+      primaryNav.classList.toggle("is-open", !isExpanded);
+    });
+
+    primaryNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+        primaryNav.classList.remove("is-open");
+      }
+    });
+
+    const reservationForm = document.querySelector("#reservation-form");
+    const checkinInput = document.querySelector("#checkin");
+    const checkoutInput = document.querySelector("#checkout");
+    const guestsInput = document.querySelector("#guests");
+    const whatsappNumber = "";
+
+    const toDateInputValue = (date) => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    };
+
+    const today = new Date();
+    checkinInput.min = toDateInputValue(today);
+    checkoutInput.min = toDateInputValue(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+
+    checkinInput.addEventListener("change", () => {
+      if (!checkinInput.value) {
+        return;
+      }
+
+      const [year, month, day] = checkinInput.value.split("-").map(Number);
+      checkoutInput.min = toDateInputValue(new Date(year, month - 1, day + 1));
+
+      if (checkoutInput.value && checkoutInput.value < checkoutInput.min) {
+        checkoutInput.value = "";
+      }
+    });
+
+    reservationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formatDate = (value) => {
+        const [year, month, day] = value.split("-");
+        return `${day}/${month}/${year}`;
+      };
+
+      const guestCount = guestsInput.valueAsNumber;
+      const guestLabel = guestCount === 1 ? "1 hóspede" : `${guestCount} hóspedes`;
+      const message = `Olá! Tenho interesse a respeito da disponibilidade de ${formatDate(checkinInput.value)} a ${formatDate(checkoutInput.value)}, para ${guestLabel}.`;
+      const destination = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "https://wa.me/";
+
+      window.open(`${destination}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
