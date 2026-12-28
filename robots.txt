@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gustavo1404037.github.io/encanto-potiguar/sitemap.xml
